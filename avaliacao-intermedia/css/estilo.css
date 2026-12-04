@@ -1,0 +1,206 @@
+/* ==========================================================================
+   Passeio à Cidade Velha: estilos (já prontos, não precisam de mudar)
+   ========================================================================== */
+
+:root {
+  --cor-fundo: #f6f3ee;
+  --cor-cartao: #ffffff;
+  --cor-texto: #1f2933;
+  --cor-suave: #52606d;
+  --cor-principal: #0b5d7a;
+  --cor-principal-escura: #084459;
+  --cor-erro: #b42318;
+  --cor-sucesso: #166534;
+  --cor-borda: #d5dbe1;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  line-height: 1.5;
+  color: var(--cor-texto);
+  background-color: var(--cor-fundo);
+}
+
+/* --------------------------------------------------------------------------
+   Topo, conteúdo e rodapé
+   -------------------------------------------------------------------------- */
+
+.topo {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: #ffffff;
+  background-color: var(--cor-principal);
+}
+
+.topo h1 {
+  margin: 0 0 0.5rem;
+}
+
+.topo p {
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+main {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+.cartao {
+  padding: 1.25rem;
+  background-color: var(--cor-cartao);
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+}
+
+.cartao h2 {
+  margin-top: 0;
+}
+
+.rodape {
+  padding: 1rem;
+  text-align: center;
+  color: var(--cor-suave);
+}
+
+/* --------------------------------------------------------------------------
+   Formulário
+   -------------------------------------------------------------------------- */
+
+.campo {
+  margin-bottom: 1rem;
+}
+
+.linha {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.6rem;
+  font: inherit;
+  border: 1px solid var(--cor-suave);
+  border-radius: 6px;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+.botao:focus-visible {
+  outline: 3px solid var(--cor-principal);
+  outline-offset: 2px;
+}
+
+.opcao {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.opcao input {
+  width: auto;
+}
+
+.opcao label {
+  margin: 0;
+  font-weight: 400;
+}
+
+/* Campo com erro: o JavaScript põe aria-invalid="true" no campo */
+[aria-invalid="true"] {
+  border: 2px solid var(--cor-erro);
+}
+
+.erro {
+  min-height: 1.25rem;
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  color: var(--cor-erro);
+}
+
+.ajuda {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  color: var(--cor-suave);
+}
+
+.total {
+  font-size: 1.15rem;
+}
+
+.botao {
+  padding: 0.7rem 1.4rem;
+  font: inherit;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: var(--cor-principal);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.botao:hover {
+  background-color: var(--cor-principal-escura);
+}
+
+.mensagem {
+  font-weight: 600;
+  color: var(--cor-sucesso);
+}
+
+/* --------------------------------------------------------------------------
+   Lista de inscrições
+   -------------------------------------------------------------------------- */
+
+.lista {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.lista li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: 6px;
+}
+
+.botao-remover {
+  padding: 0.4rem 0.8rem;
+  font: inherit;
+  color: var(--cor-erro);
+  background-color: transparent;
+  border: 1px solid var(--cor-erro);
+  border-radius: 6px;
+  cursor: pointer;
+}

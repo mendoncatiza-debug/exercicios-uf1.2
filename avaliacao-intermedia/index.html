@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Inscrição no passeio de um dia à Cidade Velha, com saída da Praia."
+    />
+    <title>Inscrição no Passeio à Cidade Velha</title>
+    <link rel="stylesheet" href="css/estilo.css" />
+  </head>
+  <body>
+    <header class="topo">
+      <h1>Passeio à Cidade Velha</h1>
+      <p>
+        Um dia na primeira cidade de Cabo Verde: o Pelourinho, a Rua Banana e a
+        Fortaleza Real de São Filipe.
+      </p>
+    </header>
+
+    <main>
+      <section class="cartao" aria-labelledby="titulo-precos">
+        <h2 id="titulo-precos">Preços</h2>
+        <ul>
+          <li>Adulto: 2500 escudos</li>
+          <li>Criança (até 12 anos): 1500 escudos</li>
+          <li>Grupos de 5 ou mais pessoas: 10% de desconto no total</li>
+          <li>Máximo de 10 pessoas por inscrição</li>
+        </ul>
+      </section>
+
+      <section class="cartao" aria-labelledby="titulo-inscricao">
+        <h2 id="titulo-inscricao">Inscrição</h2>
+        <p>Os campos marcados com * são obrigatórios.</p>
+
+        <form id="formulario" novalidate>
+          <div class="campo">
+            <label for="nome">Nome completo *</label>
+            <input
+              type="text"
+              id="nome"
+              name="nome"
+              autocomplete="name"
+              aria-describedby="erro-nome"
+            />
+            <p class="erro" id="erro-nome"></p>
+          </div>
+
+          <div class="campo">
+            <label for="email">E-mail *</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              autocomplete="email"
+              aria-describedby="erro-email"
+            />
+            <p class="erro" id="erro-email"></p>
+          </div>
+
+          <div class="campo">
+            <label for="telefone">Telefone (7 algarismos) *</label>
+            <input
+              type="tel"
+              id="telefone"
+              name="telefone"
+              autocomplete="tel-national"
+              aria-describedby="erro-telefone"
+            />
+            <p class="erro" id="erro-telefone"></p>
+          </div>
+
+          <div class="campo">
+            <label for="data">Data do passeio *</label>
+            <input
+              type="date"
+              id="data"
+              name="data"
+              aria-describedby="erro-data"
+            />
+            <p class="erro" id="erro-data"></p>
+          </div>
+
+          <div class="linha">
+            <div class="campo">
+              <label for="adultos">Adultos *</label>
+              <input
+                type="number"
+                id="adultos"
+                name="adultos"
+                value="1"
+                aria-describedby="erro-adultos"
+              />
+              <p class="erro" id="erro-adultos"></p>
+            </div>
+
+            <div class="campo">
+              <label for="criancas">Crianças</label>
+              <input
+                type="number"
+                id="criancas"
+                name="criancas"
+                value="0"
+                aria-describedby="erro-criancas"
+              />
+              <p class="erro" id="erro-criancas"></p>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="encontro">Ponto de encontro *</label>
+            <select
+              id="encontro"
+              name="encontro"
+              aria-describedby="erro-encontro"
+            >
+              <option value="">Escolham uma opção</option>
+              <option value="Plateau">
+                Praia: Plateau (Praça Alexandre Albuquerque)
+              </option>
+              <option value="Achada Santo António">
+                Praia: Achada Santo António
+              </option>
+              <option value="Cidade Velha">Cidade Velha (no local)</option>
+            </select>
+            <p class="erro" id="erro-encontro"></p>
+          </div>
+
+          <div class="campo">
+            <label for="comentarios">Comentários</label>
+            <textarea
+              id="comentarios"
+              name="comentarios"
+              rows="4"
+              maxlength="200"
+              aria-describedby="contador"
+            ></textarea>
+            <p class="ajuda" id="contador">0/200 caracteres</p>
+          </div>
+
+          <div class="campo">
+            <div class="opcao">
+              <input
+                type="checkbox"
+                id="termos"
+                name="termos"
+                aria-describedby="erro-termos"
+              />
+              <label for="termos">Li e aceito as condições do passeio *</label>
+            </div>
+            <p class="erro" id="erro-termos"></p>
+          </div>
+
+          <p class="total" aria-live="polite">
+            Total a pagar: <strong id="total">2500</strong> escudos
+          </p>
+
+          <button type="submit" class="botao">Inscrever</button>
+        </form>
+
+        <p id="mensagem" class="mensagem" role="status"></p>
+      </section>
+
+      <section class="cartao" aria-labelledby="titulo-inscricoes">
+        <h2 id="titulo-inscricoes">Inscrições</h2>
+        <p id="sem-inscricoes">Ainda não há inscrições.</p>
+        <ul id="lista-inscricoes" class="lista"></ul>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <p>Passeio à Cidade Velha: uma empresa inventada para a UF1.2.</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>

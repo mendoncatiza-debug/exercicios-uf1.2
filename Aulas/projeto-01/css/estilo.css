@@ -1,0 +1,405 @@
+/* ==========================================================================
+   Café Morabeza: estilos da aula 7 (já prontos; hoje só escrevemos JavaScript)
+   ========================================================================== */
+
+:root {
+  --cor-fundo: #f6efe6;
+  --cor-cartao: #ffffff;
+  --cor-texto: #2b1d14;
+  --cor-suave: #6f5a4b;
+  --cor-cafe: #6b3e1f;
+  --cor-borda: #e4d6c5;
+  --cor-aberto: #166534;
+  --cor-fechado: #9f1239;
+  --cor-aviso: #92400e;
+  --cor-aviso-fundo: #fef3c7;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* O atributo hidden esconde sempre, mesmo que outra regra mude o display */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  line-height: 1.5;
+  color: var(--cor-texto);
+  background-color: var(--cor-fundo);
+}
+
+/* --------------------------------------------------------------------------
+   Topo, conteúdo e rodapé
+   -------------------------------------------------------------------------- */
+
+.topo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px;
+  color: #ffffff;
+  background-color: var(--cor-cafe);
+}
+
+.topo h1 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+.slogan {
+  margin: 0;
+  opacity: 0.9;
+}
+
+.selo {
+  margin-left: auto;
+}
+
+.conteudo {
+  display: grid;
+  gap: 20px;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.rodape {
+  padding: 16px;
+  text-align: center;
+  color: var(--cor-suave);
+  font-size: 0.9rem;
+}
+
+/* --------------------------------------------------------------------------
+   Estado (aberto / fechado)
+   -------------------------------------------------------------------------- */
+
+.estado {
+  margin: 0;
+  padding: 12px 16px;
+  border-left: 6px solid var(--cor-borda);
+  border-radius: 8px;
+  background-color: var(--cor-cartao);
+  font-weight: 600;
+}
+
+.estado.aberto {
+  border-left-color: var(--cor-aberto);
+  color: var(--cor-aberto);
+}
+
+.estado.fechado {
+  border-left-color: var(--cor-fechado);
+  color: var(--cor-fechado);
+}
+
+/* --------------------------------------------------------------------------
+   Cartões, menu e talão
+   -------------------------------------------------------------------------- */
+
+.cartao {
+  padding: 16px 20px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 12px;
+  background-color: var(--cor-cartao);
+}
+
+.cartao h2 {
+  margin-top: 0;
+  color: var(--cor-cafe);
+}
+
+.menu,
+.talao {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.produto {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 8px;
+  border-bottom: 1px dashed var(--cor-borda);
+  border-radius: 8px;
+}
+
+.produto:last-child {
+  border-bottom: none;
+}
+
+.preco {
+  margin-left: auto;
+  font-weight: 700;
+  color: var(--cor-cafe);
+}
+
+.esgotado {
+  color: var(--cor-suave);
+}
+
+.esgotado .preco {
+  text-decoration: line-through;
+  color: var(--cor-suave);
+}
+
+.etiqueta {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: var(--cor-fechado);
+}
+
+.destaque {
+  background-color: var(--cor-aviso-fundo);
+}
+
+.aviso {
+  padding: 10px 14px;
+  border-radius: 8px;
+  color: var(--cor-aviso);
+  background-color: var(--cor-aviso-fundo);
+  font-weight: 600;
+}
+
+.sem-pedido {
+  color: var(--cor-suave);
+  font-style: italic;
+}
+
+.talao li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--cor-borda);
+}
+
+.linha-texto {
+  margin-right: auto;
+  font-family: ui-monospace, "Cascadia Code", Menlo, monospace;
+}
+
+.fecho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.total {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+/* --------------------------------------------------------------------------
+   Aula 6: botões, pesquisa e ajuda
+   -------------------------------------------------------------------------- */
+
+.botao {
+  padding: 6px 14px;
+  border: 2px solid var(--cor-cafe);
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: var(--cor-cafe);
+  cursor: pointer;
+}
+
+.botao:hover:not(:disabled) {
+  border-color: #4a2a14;
+  background-color: #4a2a14;
+}
+
+.botao:focus-visible {
+  outline: 3px solid var(--cor-aviso);
+  outline-offset: 2px;
+}
+
+.botao:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.botao-pequeno {
+  width: 2.2em;
+  padding: 0;
+}
+
+.botao-secundario {
+  color: var(--cor-cafe);
+  background-color: transparent;
+}
+
+.botao-secundario:hover:not(:disabled) {
+  color: #ffffff;
+}
+
+.pesquisa {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.pesquisa label {
+  font-weight: 600;
+}
+
+.pesquisa input {
+  flex: 1;
+  min-width: 12em;
+  padding: 6px 10px;
+  border: 2px solid var(--cor-borda);
+  border-radius: 8px;
+  font: inherit;
+}
+
+.pesquisa input:focus {
+  border-color: var(--cor-cafe);
+  outline: none;
+}
+
+.ajuda {
+  color: var(--cor-suave);
+  font-size: 0.9rem;
+}
+
+/* --------------------------------------------------------------------------
+   Aula 7: o formulário das reservas
+   -------------------------------------------------------------------------- */
+
+.formulario {
+  display: grid;
+  gap: 4px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.campo label {
+  font-weight: 600;
+}
+
+.linha {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0 16px;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  padding: 8px 10px;
+  border: 2px solid var(--cor-borda);
+  border-radius: 8px;
+  font: inherit;
+  color: var(--cor-texto);
+  background-color: #ffffff;
+}
+
+.campo textarea {
+  resize: vertical;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  border-color: var(--cor-cafe);
+  outline: 3px solid var(--cor-aviso);
+  outline-offset: 1px;
+}
+
+/* Um campo com aria-invalid="true" fica vermelho */
+.campo [aria-invalid="true"] {
+  border-color: var(--cor-fechado);
+  background-color: #fff1f2;
+}
+
+.erro {
+  min-height: 1.5em;
+  margin: 0;
+  color: var(--cor-fechado);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.campo .ajuda {
+  margin: 0 0 1.5em;
+}
+
+.opcao {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.opcao input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--cor-cafe);
+}
+
+.opcao label {
+  font-weight: 400;
+}
+
+.sinal {
+  margin: 8px 0 0;
+  font-size: 1.1rem;
+}
+
+.formulario .botao {
+  justify-self: start;
+  padding: 10px 24px;
+  font-size: 1.05rem;
+}
+
+.mensagem {
+  margin: 16px 0 0;
+  font-weight: 600;
+  color: var(--cor-aberto);
+}
+
+.reservas {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reservas li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--cor-borda);
+}
+
+.reserva-texto {
+  margin-right: auto;
+}
+
+.reserva-texto small {
+  display: block;
+  color: var(--cor-suave);
+}

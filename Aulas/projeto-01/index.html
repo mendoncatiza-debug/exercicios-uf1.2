@@ -1,0 +1,198 @@
+
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aula 7 - Formulários e Validação</title>
+    <link rel="stylesheet" href="css/estilo.css" />
+  </head>
+  <body>
+    <header class="topo">
+      <img
+        src="imagens/logo.svg"
+        alt="Logótipo do Café Morabeza"
+        width="64"
+        height="64"
+      />
+      <div>
+        <h1 id="titulo">Café</h1>
+        <p id="slogan" class="slogan">O café do bairro</p>
+      </div>
+      <img
+        id="selo"
+        class="selo"
+        src="imagens/aberto.svg"
+        alt="Aberto"
+        width="120"
+        height="40"
+        hidden
+      />
+    </header>
+
+    <main class="conteudo">
+      <p id="estado" class="estado">A ver se estamos abertos...</p>
+
+      <section class="cartao" aria-labelledby="titulo-menu">
+        <h2 id="titulo-menu">O Menu de Hoje</h2>
+        <div class="pesquisa">
+          <label for="pesquisa">Procurar no menu</label>
+          <input
+            id="pesquisa"
+            type="search"
+            placeholder="Ex.: pudim"
+            autocomplete="off"
+          />
+        </div>
+        <p id="ajuda" class="ajuda">
+          Dica: carreguem nas teclas 1 a 5 para pedir sem rato.
+        </p>
+        <p id="aviso" class="aviso" hidden></p>
+        <p id="sem-resultados" class="sem-pedido" hidden></p>
+        <ul id="lista-menu" class="menu"></ul>
+      </section>
+
+      <section class="cartao" aria-labelledby="titulo-talao">
+        <h2 id="titulo-talao">Talão da Mesa <span id="numero-mesa">?</span></h2>
+        <p id="sem-pedido" class="sem-pedido">Ainda não há nada no pedido.</p>
+        <ul id="lista-talao" class="talao"></ul>
+        <div class="fecho">
+          <button id="limpar" class="botao botao-secundario" type="button">
+            Limpar o pedido
+          </button>
+          <p class="total">Total: <strong id="total">0</strong> escudos</p>
+        </div>
+      </section>
+      <section class="cartao" aria-labelledby="titulo-reserva">
+        <h2 id="titulo-reserva">Reservar uma Mesa</h2>
+        <p class="ajuda">Os campos marcados com * são obrigatórios.</p>
+
+        <form id="reserva" class="formulario">
+          <div class="campo">
+            <label for="nome">Nome *</label>
+            <input
+              type="text"
+              id="nome"
+              name="nome"
+              autocomplete="name"
+              aria-describedby="erro-nome"
+            />
+            <p class="erro" id="erro-nome"></p>
+          </div>
+
+          <div class="campo">
+            <label for="telefone">Telefone (7 algarismos) *</label>
+            <input
+              type="tel"
+              id="telefone"
+              name="telefone"
+              autocomplete="tel-national"
+              aria-describedby="erro-telefone"
+            />
+            <p class="erro" id="erro-telefone"></p>
+          </div>
+
+          <div class="campo">
+            <label for="email">E-mail (para receber a confirmação)</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              autocomplete="email"
+              aria-describedby="erro-email"
+            />
+            <p class="erro" id="erro-email"></p>
+          </div>
+
+          <div class="linha">
+            <div class="campo">
+              <label for="data">Dia *</label>
+              <input
+                type="date"
+                id="data"
+                name="data"
+                aria-describedby="erro-data"
+              />
+              <p class="erro" id="erro-data"></p>
+            </div>
+
+            <div class="campo">
+              <label for="hora">Hora *</label>
+              <select id="hora" name="hora" aria-describedby="erro-hora">
+                <option value="">Escolham</option>
+                <option value="08:00">08:00 (pequeno-almoço)</option>
+                <option value="12:30">12:30 (almoço)</option>
+                <option value="13:30">13:30 (almoço)</option>
+                <option value="16:00">16:00 (lanche)</option>
+              </select>
+              <p class="erro" id="erro-hora"></p>
+            </div>
+
+            <div class="campo">
+              <label for="pessoas">Pessoas *</label>
+              <input
+                type="number"
+                id="pessoas"
+                name="pessoas"
+                value="2"
+                aria-describedby="erro-pessoas"
+              />
+              <p class="erro" id="erro-pessoas"></p>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="observacoes">Observações</label>
+            <textarea
+              id="observacoes"
+              name="observacoes"
+              rows="3"
+              maxlength="150"
+              placeholder="Ex.: uma cadeira de bebé"
+              aria-describedby="contador"
+            ></textarea>
+            <p class="ajuda" id="contador">0/150 caracteres</p>
+          </div>
+
+          <div class="campo">
+            <div class="opcao">
+              <input
+                type="checkbox"
+                id="aceito"
+                name="aceito"
+                aria-describedby="erro-aceito"
+              />
+              <label for="aceito">Sei que a mesa só espera 15 minutos *</label>
+            </div>
+            <p class="erro" id="erro-aceito"></p>
+          </div>
+
+          <p class="sinal" aria-live="polite">
+            Sinal a pagar: <strong id="sinal">0</strong> escudos
+          </p>
+          <p class="ajuda">
+            Para 5 ou mais pessoas, o café pede um sinal de 200 escudos por
+            pessoa.
+          </p>
+
+          <button type="submit" class="botao">Reservar</button>
+        </form>
+
+        <p id="mensagem" class="mensagem" role="status"></p>
+      </section>
+
+      <section class="cartao" aria-labelledby="titulo-reservas">
+        <h2 id="titulo-reservas">As Reservas</h2>
+        <p id="sem-reservas" class="sem-pedido">Ainda não há reservas.</p>
+        <ul id="lista-reservas" class="reservas"></ul>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <p>Café Morabeza, Praia (um café inventado, para a aula)</p>
+    </footer>
+
+    <script src="scripts/menu-cafe.js"></script>
+    <script src="scripts/reserva.js"></script>
+  </body>
+</html>
