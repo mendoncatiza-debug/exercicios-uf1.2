@@ -165,7 +165,7 @@ const camposValidades = [
     validar: () =>
       validarCriancas(
         campoCriancas ? campoCriancas.value : "",
-        campoAdultos ? campoAdultos.value : ""
+        campoAdultos ? campoAdultos.value : "",
       ),
   },
   {
@@ -252,7 +252,9 @@ function atualizarTotal() {
     return;
   }
 
-  elementoTotal.textContent = String(calcularPrecoTotal(adultosNum, criancasNum));
+  elementoTotal.textContent = String(
+    calcularPrecoTotal(adultosNum, criancasNum),
+  );
 }
 
 function atualizarContador() {
@@ -356,10 +358,18 @@ if (form) {
     const email = String(campoEmail ? campoEmail.value : "").trim();
     const telefone = String(campoTelefone ? campoTelefone.value : "").trim();
     const data = String(campoData ? campoData.value : "").trim();
-    const adultos = Number(String(campoAdultos ? campoAdultos.value : "0").trim());
-    const criancas = Number(String(campoCriancas ? campoCriancas.value : "0").trim());
-    const pontoDeEncontro = String(campoEncontro ? campoEncontro.value : "").trim();
-    const comentarios = String(campoComentarios ? campoComentarios.value : "").trim();
+    const adultos = Number(
+      String(campoAdultos ? campoAdultos.value : "0").trim(),
+    );
+    const criancas = Number(
+      String(campoCriancas ? campoCriancas.value : "0").trim(),
+    );
+    const pontoDeEncontro = String(
+      campoEncontro ? campoEncontro.value : "",
+    ).trim();
+    const comentarios = String(
+      campoComentarios ? campoComentarios.value : "",
+    ).trim();
     const total = calcularPrecoTotal(adultos, criancas);
 
     inscricoes.push({
