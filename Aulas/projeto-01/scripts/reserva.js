@@ -3,6 +3,8 @@ const PESSOAS_COM_SINAL = 5;
 const SINAL_POR_PESSOA = 200;
 const MAXIMOS_OBSERVACOES = 150;
 
+const reservas=[];
+
 const formulario = document.querySelector("#reserva-form");
 const campoNome = document.querySelector("#nome");
 const campoEmail = document.querySelector("#email");
@@ -21,6 +23,12 @@ const semReservas = document.querySelector("#sem-reservas");
 
 formulario.addEventListener("submit", (evento) => {
   evento.preventDefault();
+  if (!validarFormulario()){
+    return;
+  }
+
+  guardarReserva();
+  console.log("Formulario enviado com sucesso!")
   console.log(`Nome:${campoNome.value}`);
 });
 
@@ -69,7 +77,7 @@ function validarHora(hora) {
   return "";
 }
 function numeroDePessoasValido(numer) {
-  if (numero < 1 || numero > MAXIMO_PESSOAS) {
+  if (numero < 1 || numero > MAXIMO_PESSOAS|| Number.isNaN(numero)) {
     return `O numero de pessoas deve estar entre 1 e ${MAXIMO_PESSOAS}`;
   }
   return "";
@@ -155,3 +163,40 @@ formulario.addEventListener("submit",(evento)=>{
     }
     console.log("Formulario enviado com sucesso!");
 });
+
+function calcularSinal(numeroPessoas){
+  if (Number(numeroPessoas)>=PESSOAS_COM_SINAL){
+    const sinal = Number(numeroPessoas) * SINAL_POR_PESSOA;
+    return sinal;
+  }
+  return 0;
+}
+function atualizarSinal(){
+  if (numeroDePessoasValido(campoNumeroPessoas.value)!==""){
+    textoSinal.textContent("-");
+    return;
+  }
+  textoSinal.textContent=calcularSinal(campoNumeroPessoas.value);
+}
+campoNumeroPessoas.addEventListener("input",atualizarSinal)
+
+function guardarReserva(){
+  const numPessoas=Number(campoNumeroPessoas.value);
+  const reserva={
+    nome:campoNome.value.trim(),
+    telefone:campoTelefone.value.trim(),
+    data:campoData.value,
+    hora:campoHora.value,
+    NumeroPessoas:numPessoas,
+    email:campoEmail.value.trim(),
+    Observacoes:campoObservacoes.value.trim(),
+    sinal:calcularSinal(numPessoas)
+
+  }
+  reservas.push(reserva);
+  LimparFormulario();
+}
+function LimparFormulario{
+  formulario.reset()
+  atualizarSinal()
+}
