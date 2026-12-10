@@ -92,7 +92,7 @@ const listaTalao = document.querySelector("#lista-talao");
 const textoTotal = document.querySelector("#total");
 const semPedido = document.querySelector("#sem-pedido");
 const aviso = document.querySelector("#aviso");
-const botaoLimpar = document.querySelector("#Limpar");
+const botaoLimpar = document.querySelector("#limpar");
 const pesquisa = document.querySelector("#pesquisa");
 
 const CAMPOS_DE_ESCREVER =[
