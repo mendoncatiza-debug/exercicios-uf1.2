@@ -1,0 +1,38 @@
+{
+    "cafe":"Cafe Morabeza",
+    "moeda":"CVE",
+    "atualizadaEm":"10/12/2026",
+    "menu":[
+        {
+            "codigo":1,
+            "nome":"Cafe",
+            "preco":50,
+            "disponivel":true
+        },
+        {
+            "codigo":2,
+            "nome":"Cappucino",
+            "preco":100,
+            "disponivel":false
+        },
+          {
+            "codigo":3,
+            "nome":"Chocolate Quente",
+            "preco":100,
+            "disponivel":false
+        },
+         {
+            "codigo":4,
+            "nome":"Cha",
+            "preco":120,
+            "disponivel":true
+        },
+         {
+            "codigo":5,
+            "nome":"Cha verde",
+            "preco":80,
+            "disponivel":true
+        }
+
+    ]
+}

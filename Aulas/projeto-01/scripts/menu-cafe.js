@@ -1,31 +1,27 @@
 const DESCONTO_CARTAO = 5;
+//async ...await
 
-const menu = [
-  {
-    codigo: 1,
-    nome: "Cafe Expresso",
-    preco: 50,
-    disponivel: true,
-  },
-  {
-    codigo: 2,
-    nome: "Chá",
-    preco: 80,
-    disponivel: true,
-  },
-  {
-    codigo: 3,
-    nome: "Capuccino",
-    preco: 120,
-    disponivel: false,
-  },
-  {
-    codigo: 4,
-    nome: "Latte",
-    preco: 150,
-    disponivel: true,
-  },
-];
+async function carregarDados() {
+  //fazer pedido e esperar por uma resposta e so enato utilizar os dados
+  const dados=await fetch("./dados/menu.json").then(async(resposta)=>{
+    if (resposta.ok && resposta.status === 200){
+      return await resposta.json();
+
+    }else{
+      console.log("Ocorreu um erro ao tentar carregar o menu!");
+    }
+  });
+  return dados;
+  
+  
+}
+const resultado =carregarDados();
+let menu = [];
+resultado.then((res) => {
+  console.log({res});
+  menu= res.menu;
+  desenharMenu();
+});                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            
 
 function procurarProduto(menu, codigo) {
   // funcao find procura na array um elemento que satisfaça a condição
@@ -334,3 +330,13 @@ function tirarUm(codigo) {
 pedir("2", 2);
 pedir("1", 3);
 pedir("4", 3);
+
+
+ const dados = fetch("../dados/menu.json").then(
+  (resposta)=>{
+    if(resposta.ok){
+      return resposta.json()
+    }
+  }
+);
+console.log({$dados});
