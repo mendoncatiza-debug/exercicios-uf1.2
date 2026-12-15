@@ -1,0 +1,273 @@
+/* ==========================================================================
+   Ficha 7: estilos das duas páginas (já prontos; não precisam de mudar)
+   ========================================================================== */
+
+:root {
+  --cor-fundo: #f0f9ff;
+  --cor-cartao: #ffffff;
+  --cor-texto: #0f172a;
+  --cor-suave: #475569;
+  --cor-principal: #0369a1;
+  --cor-escura: #075985;
+  --cor-borda: #cbd5e1;
+  --cor-vermelho: #b91c1c;
+  --cor-verde: #15803d;
+  --cor-foco: #b45309;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* O atributo hidden esconde sempre, mesmo que outra regra mude o display */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  line-height: 1.5;
+  color: var(--cor-texto);
+  background-color: var(--cor-fundo);
+}
+
+/* --------------------------------------------------------------------------
+   Topo, conteúdo, cartões e botões
+   -------------------------------------------------------------------------- */
+
+.topo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px;
+  color: #ffffff;
+  background-color: var(--cor-principal);
+}
+
+.topo-conta {
+  background-color: #6d28d9;
+}
+
+.topo h1,
+.topo p {
+  margin: 0;
+}
+
+.conteudo {
+  display: grid;
+  gap: 20px;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.cartao {
+  padding: 16px 20px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 12px;
+  background-color: var(--cor-cartao);
+}
+
+.cartao h2 {
+  margin-top: 0;
+  color: var(--cor-escura);
+}
+
+.rodape {
+  padding: 16px;
+  text-align: center;
+  color: var(--cor-suave);
+  font-size: 0.9rem;
+}
+
+.botao {
+  padding: 8px 18px;
+  border: 2px solid var(--cor-principal);
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: var(--cor-principal);
+  cursor: pointer;
+}
+
+.botao:hover {
+  border-color: var(--cor-escura);
+  background-color: var(--cor-escura);
+}
+
+.botao:focus-visible {
+  outline: 3px solid var(--cor-foco);
+  outline-offset: 2px;
+}
+
+.botao-secundario {
+  color: var(--cor-principal);
+  background-color: transparent;
+}
+
+.botao-secundario:hover {
+  color: #ffffff;
+}
+
+.ajuda {
+  color: var(--cor-suave);
+  font-size: 0.9rem;
+}
+
+.vazio {
+  color: var(--cor-suave);
+  font-style: italic;
+}
+
+/* --------------------------------------------------------------------------
+   Formulário
+   -------------------------------------------------------------------------- */
+
+.formulario {
+  display: grid;
+  gap: 4px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.campo label {
+  font-weight: 600;
+}
+
+.linha {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0 16px;
+}
+
+.campo input,
+.campo select {
+  padding: 8px 10px;
+  border: 2px solid var(--cor-borda);
+  border-radius: 8px;
+  font: inherit;
+  color: var(--cor-texto);
+  background-color: #ffffff;
+}
+
+.campo input:focus,
+.campo select:focus {
+  border-color: var(--cor-principal);
+  outline: 3px solid var(--cor-foco);
+  outline-offset: 1px;
+}
+
+/* Um campo com aria-invalid="true" fica vermelho */
+.campo [aria-invalid="true"] {
+  border-color: var(--cor-vermelho);
+  background-color: #fef2f2;
+}
+
+.erro {
+  min-height: 1.5em;
+  margin: 0;
+  color: var(--cor-vermelho);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.opcao {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.opcao input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--cor-principal);
+}
+
+.opcao label {
+  font-weight: 400;
+}
+
+.preco {
+  margin: 8px 0 12px;
+  font-size: 1.1rem;
+}
+
+.formulario > .botao {
+  justify-self: start;
+  padding: 10px 24px;
+  font-size: 1.05rem;
+}
+
+.mensagem {
+  margin: 16px 0 0;
+  font-weight: 600;
+  color: var(--cor-verde);
+}
+
+/* --------------------------------------------------------------------------
+   Lista de inscritos
+   -------------------------------------------------------------------------- */
+
+.lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lista li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--cor-borda);
+}
+
+.lista li span {
+  margin-right: auto;
+}
+
+/* --------------------------------------------------------------------------
+   Desafio Bónus: a palavra-passe
+   -------------------------------------------------------------------------- */
+
+.com-botao {
+  display: flex;
+  gap: 8px;
+}
+
+.com-botao input {
+  flex: 1;
+}
+
+.regras {
+  margin: 4px 0 0;
+  padding-left: 0;
+  list-style: none;
+  font-size: 0.9rem;
+  color: var(--cor-suave);
+}
+
+.estado {
+  display: inline-block;
+  min-width: 5.5em;
+  font-weight: 700;
+  color: var(--cor-vermelho);
+}
+
+/* Uma regra cumprida fica verde (e o texto muda para "Cumprida:") */
+.cumprida .estado {
+  color: var(--cor-verde);
+}

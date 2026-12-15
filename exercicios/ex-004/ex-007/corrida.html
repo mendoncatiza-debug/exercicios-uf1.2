@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inscrições na Corrida da Baía</title>
+    <link rel="stylesheet" href="css/estilo.css" />
+  </head>
+  <body>
+    <header class="topo">
+      <img src="imagens/corrida.svg" alt="" width="96" height="64" />
+      <div>
+        <h1>Corrida da Baía</h1>
+        <p>Domingo de manhã, à beira-mar, na Praia</p>
+      </div>
+    </header>
+
+    <main class="conteudo">
+      <section class="cartao" aria-labelledby="titulo-precos">
+        <h2 id="titulo-precos">Percursos e Preços</h2>
+        <ul>
+          <li>5 km (para correr ou caminhar): 300 escudos</li>
+          <li>10 km (só a partir dos 16 anos): 500 escudos</li>
+          <li>Menores de 18 anos pagam metade</li>
+          <li>Idades: dos 10 aos 80 anos</li>
+        </ul>
+      </section>
+
+      <section class="cartao" aria-labelledby="titulo-inscricao">
+        <h2 id="titulo-inscricao">Inscrição</h2>
+        <p class="ajuda">Todos os campos são obrigatórios.</p>
+
+        <form id="inscricao" class="formulario" novalidate>
+          <div class="campo">
+            <label for="nome">Nome</label>
+            <input
+              type="text"
+              id="nome"
+              name="nome"
+              autocomplete="name"
+              aria-describedby="erro-nome"
+            />
+            <p class="erro" id="erro-nome"></p>
+          </div>
+
+          <div class="campo">
+            <label for="email">E-mail</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              autocomplete="email"
+              aria-describedby="erro-email"
+            />
+            <p class="erro" id="erro-email"></p>
+          </div>
+
+          <div class="linha">
+            <div class="campo">
+              <label for="idade">Idade</label>
+              <input
+                type="number"
+                id="idade"
+                name="idade"
+                aria-describedby="erro-idade"
+              />
+              <p class="erro" id="erro-idade"></p>
+            </div>
+
+            <div class="campo">
+              <label for="percurso">Percurso</label>
+              <select
+                id="percurso"
+                name="percurso"
+                aria-describedby="erro-percurso"
+              >
+                <option value="">Escolham</option>
+                <option value="5 km">5 km</option>
+                <option value="10 km">10 km</option>
+              </select>
+              <p class="erro" id="erro-percurso"></p>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="telefone">Telefone de emergência (7 algarismos)</label>
+            <input
+              type="tel"
+              id="telefone"
+              name="telefone"
+              autocomplete="tel-national"
+              aria-describedby="erro-telefone"
+            />
+            <p class="erro" id="erro-telefone"></p>
+          </div>
+
+          <div class="campo">
+            <div class="opcao">
+              <input
+                type="checkbox"
+                id="regulamento"
+                name="regulamento"
+                aria-describedby="erro-regulamento"
+              />
+              <label for="regulamento">Aceito o regulamento da corrida</label>
+            </div>
+            <p class="erro" id="erro-regulamento"></p>
+          </div>
+
+          <p class="preco" aria-live="polite">
+            Preço: <strong id="preco">—</strong> escudos
+          </p>
+
+          <button type="submit" class="botao">Inscrever</button>
+        </form>
+
+        <p id="mensagem" class="mensagem" role="status"></p>
+      </section>
+
+      <section class="cartao" aria-labelledby="titulo-inscritos">
+        <h2 id="titulo-inscritos">Inscritos</h2>
+        <p id="sem-inscritos" class="vazio">Ainda não há inscritos.</p>
+        <ul id="lista-inscritos" class="lista"></ul>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <p>A Corrida da Baía é uma corrida inventada, para a ficha 7.</p>
+    </footer>
+
+    <script src="scripts/corrida.js"></script>
+  </body>
+</html>

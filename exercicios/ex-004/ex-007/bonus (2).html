@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Criar uma Conta</title>
+    <link rel="stylesheet" href="css/estilo.css" />
+  </head>
+  <body>
+    <header class="topo topo-conta">
+      <div>
+        <h1>Rádio da Escola</h1>
+        <p>Criem uma conta para pedir músicas</p>
+      </div>
+    </header>
+
+    <main class="conteudo">
+      <section class="cartao" aria-labelledby="titulo-conta">
+        <h2 id="titulo-conta">Criar uma Conta</h2>
+        <p class="ajuda">
+          Atenção: esta página é só um exercício. Não usem uma palavra-passe
+          verdadeira.
+        </p>
+
+        <form id="conta" class="formulario" novalidate>
+          <div class="campo">
+            <label for="utilizador">Nome de utilizador</label>
+            <input
+              type="text"
+              id="utilizador"
+              name="utilizador"
+              autocomplete="username"
+              aria-describedby="erro-utilizador"
+            />
+            <p class="erro" id="erro-utilizador"></p>
+          </div>
+
+          <div class="campo">
+            <label for="senha">Palavra-passe</label>
+            <div class="com-botao">
+              <input
+                type="password"
+                id="senha"
+                name="senha"
+                autocomplete="new-password"
+                aria-describedby="regras erro-senha"
+              />
+              <button
+                type="button"
+                id="mostrar"
+                class="botao botao-secundario"
+                aria-pressed="false"
+              >
+                Mostrar
+              </button>
+            </div>
+            <ul id="regras" class="regras">
+              <li id="regra-tamanho">
+                <span class="estado">Falta:</span> pelo menos 8 caracteres
+              </li>
+              <li id="regra-maiuscula">
+                <span class="estado">Falta:</span> uma letra maiúscula
+              </li>
+              <li id="regra-algarismo">
+                <span class="estado">Falta:</span> um algarismo
+              </li>
+            </ul>
+            <p class="erro" id="erro-senha"></p>
+          </div>
+
+          <div class="campo">
+            <label for="confirmacao">Repitam a palavra-passe</label>
+            <input
+              type="password"
+              id="confirmacao"
+              name="confirmacao"
+              autocomplete="new-password"
+              aria-describedby="erro-confirmacao"
+            />
+            <p class="erro" id="erro-confirmacao"></p>
+          </div>
+
+          <button type="submit" class="botao">Criar a conta</button>
+        </form>
+
+        <p id="mensagem" class="mensagem" role="status"></p>
+      </section>
+    </main>
+
+    <script src="scripts/bonus.js"></script>
+  </body>
+</html>
